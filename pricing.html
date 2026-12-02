@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Finway</title>
+  <meta name="description" content="Simple, transparent pricing for every team size. Starter from $24/seat/month, Growth from $59/seat/month, Enterprise on request." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Skip to main content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       NAVIGATION (same structure as homepage)
+       - No top-level "Pricing" item (matches current published state).
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="container nav__inner">
+
+        <a href="index.html" class="nav__logo" aria-label="Finway home">Fin<span>way</span></a>
+
+        <ul class="nav__menu" role="list">
+
+          <li class="nav__item">
+            <a href="index.html#modules" class="nav__link" aria-haspopup="true">
+              Product
+              <svg class="nav__chevron" aria-hidden="true" viewBox="0 0 16 16">
+                <polyline points="4 6 8 10 12 6"/>
+              </svg>
+            </a>
+            <ul class="nav__dropdown" role="list" aria-label="Product pages">
+              <li><a href="index.html#modules">Platform overview</a></li>
+              <li><a href="index.html#modules">Shared Inbox</a></li>
+              <li><a href="index.html#modules">Workflows</a></li>
+              <li><a href="index.html#modules">Help Centre</a></li>
+              <li><a href="index.html#modules">Finway AI</a></li>
+              <li><a href="index.html#modules">Insights</a></li>
+              <li><a href="index.html#modules">Integrations</a></li>
+              <li class="nav__dropdown-divider" role="separator"></li>
+              <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item">
+            <a href="index.html#quotes" class="nav__link">Customers</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="index.html#contact" class="nav__link">Contact</a>
+          </li>
+
+        </ul>
+
+        <div class="nav__cta">
+          <a href="index.html#contact" class="btn btn--outline">Sign in</a>
+          <a href="index.html#contact" class="btn btn--primary">Start free trial</a>
+        </div>
+
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="nav__burger-bar"></span>
+          <span class="nav__burger-bar"></span>
+          <span class="nav__burger-bar"></span>
+        </button>
+
+      </div>
+    </nav>
+
+    <nav id="mobile-menu" class="nav__mobile-menu" aria-label="Mobile navigation">
+      <a href="index.html#modules">Product overview</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="index.html#quotes">Customers</a>
+      <a href="index.html#contact">Contact</a>
+      <div class="nav__mobile-cta">
+        <a href="index.html#contact" class="btn btn--outline">Sign in</a>
+        <a href="index.html#contact" class="btn btn--primary">Start free trial</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         PRICING HEADER
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section section--alt" aria-labelledby="pricing-title" style="padding-bottom:0">
+      <div class="container">
+
+        <div class="section__header section__header--center" style="margin-bottom:2rem">
+          <span class="section__label">Pricing</span>
+          <h1 class="section__title" id="pricing-title">Simple, transparent pricing</h1>
+          <p class="section__subtitle">
+            Per seat, per month. Only agents need a paid seat—viewers are free on every plan.
+            Try Growth free for 14 days with no credit card.
+          </p>
+        </div>
+
+        <!-- Annual / monthly billing toggle -->
+        <div class="pricing-toggle">
+          <span id="label-annual" class="toggle-label--active">Annual billing</span>
+          <label class="toggle-switch" aria-label="Switch between annual and monthly billing">
+            <input type="checkbox" id="billing-toggle" role="switch" aria-checked="false" />
+            <span class="toggle-switch__track"></span>
+          </label>
+          <span id="label-monthly">Monthly billing</span>
+          <span class="savings-badge">Save up to 17%</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         PRICING CARDS
+         Three plans: Starter, Growth, Enterprise
+         Prices from Product & Pricing Guide.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section section--alt" style="padding-top:1.5rem" aria-label="Pricing plans">
+      <div class="container">
+
+        <div class="pricing-grid">
+
+          <!-- ── Starter ───────────────────────────────────────────────────── -->
+          <article class="pricing-card" aria-labelledby="plan-starter">
+            <div class="pricing-card__plan" id="plan-starter">Starter</div>
+            <p class="pricing-card__tagline">Small teams getting started with customer support.</p>
+
+            <!-- Annual price (shown by default) -->
+            <div class="pricing-card__price" data-price-annual>
+              <span class="pricing-card__currency" aria-hidden="true">$</span><span class="pricing-card__amount">24</span>
+            </div>
+            <p class="pricing-card__period" data-price-annual>per seat / month, billed annually</p>
+            <p class="pricing-card__alt-price" data-price-annual>$29/seat/month if billed monthly</p>
+
+            <!-- Monthly price (hidden by default; shown when toggle is on) -->
+            <div class="pricing-card__price" data-price-monthly style="display:none">
+              <span class="pricing-card__currency" aria-hidden="true">$</span><span class="pricing-card__amount">29</span>
+            </div>
+            <p class="pricing-card__period" data-price-monthly style="display:none">per seat / month, billed monthly</p>
+            <p class="pricing-card__alt-price" data-price-monthly style="display:none">$24/seat/month if billed annually</p>
+
+            <div class="pricing-card__cta">
+              <a href="index.html#contact" class="btn btn--outline">Start free trial</a>
+              <span class="pricing-card__trial">14-day trial on Growth plan</span>
+            </div>
+
+            <div class="pricing-card__divider"></div>
+            <p class="pricing-card__includes">Includes</p>
+
+            <ul class="pricing-card__features" role="list">
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Shared Inbox
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Help Centre
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Finway AI
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Standard reports
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Up to 3 integrations
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Free viewer seats
+              </li>
+            </ul>
+          </article>
+
+          <!-- ── Growth (featured) ─────────────────────────────────────────── -->
+          <article class="pricing-card pricing-card--featured" aria-labelledby="plan-growth">
+            <div class="pricing-card__badge" aria-label="Most popular plan">Most popular</div>
+
+            <div class="pricing-card__plan" id="plan-growth">Growth</div>
+            <p class="pricing-card__tagline">Scaling support and success teams.</p>
+
+            <div class="pricing-card__price" data-price-annual>
+              <span class="pricing-card__currency" aria-hidden="true">$</span><span class="pricing-card__amount">59</span>
+            </div>
+            <p class="pricing-card__period" data-price-annual>per seat / month, billed annually</p>
+            <p class="pricing-card__alt-price" data-price-annual>$69/seat/month if billed monthly</p>
+
+            <div class="pricing-card__price" data-price-monthly style="display:none">
+              <span class="pricing-card__currency" aria-hidden="true">$</span><span class="pricing-card__amount">69</span>
+            </div>
+            <p class="pricing-card__period" data-price-monthly style="display:none">per seat / month, billed monthly</p>
+            <p class="pricing-card__alt-price" data-price-monthly style="display:none">$59/seat/month if billed annually</p>
+
+            <div class="pricing-card__cta">
+              <a href="index.html#contact" class="btn btn--primary">Start free trial</a>
+              <span class="pricing-card__trial">14-day free trial · No credit card</span>
+            </div>
+
+            <div class="pricing-card__divider"></div>
+            <p class="pricing-card__includes">Everything in Starter, plus</p>
+
+            <ul class="pricing-card__features" role="list">
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Workflows
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Insights dashboards
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Unlimited integrations
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Public API &amp; webhooks
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Priority support
+              </li>
+            </ul>
+          </article>
+
+          <!-- ── Enterprise ────────────────────────────────────────────────── -->
+          <article class="pricing-card" aria-labelledby="plan-enterprise">
+            <div class="pricing-card__plan" id="plan-enterprise">Enterprise</div>
+            <p class="pricing-card__tagline">Organisations with 50 or more seats.</p>
+
+            <!-- Enterprise has no published price -->
+            <div class="pricing-card__price">
+              <span class="pricing-card__amount pricing-card__amount--custom">Custom</span>
+            </div>
+            <p class="pricing-card__period">Annual contract · sold through Sales</p>
+            <p class="pricing-card__alt-price">&nbsp;</p>
+
+            <div class="pricing-card__cta">
+              <a href="mailto:sales@finway.example" class="btn btn--outline">Contact Sales</a>
+              <span class="pricing-card__trial">We'll be in touch within one business day</span>
+            </div>
+
+            <div class="pricing-card__divider"></div>
+            <p class="pricing-card__includes">Everything in Growth, plus</p>
+
+            <ul class="pricing-card__features" role="list">
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                SSO &amp; SCIM provisioning
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Audit log
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Data residency
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Custom reporting
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Dedicated success manager
+              </li>
+            </ul>
+          </article>
+
+        </div><!-- /.pricing-grid -->
+
+        <!-- ═══════════════════════════════════════════════════════════════════
+             FEATURE COMPARISON TABLE
+             ═══════════════════════════════════════════════════════════════════ -->
+        <div class="comparison">
+          <h2 class="comparison__title">Full feature comparison</h2>
+
+          <!-- Scroll wrapper for small screens -->
+          <div style="overflow-x:auto">
+            <table class="comparison-table" aria-label="Feature comparison across plans">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Starter</th>
+                  <th scope="col" class="col-featured">Growth</th>
+                  <th scope="col">Enterprise</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <!-- Inbox & Conversations -->
+                <tr class="cat-row">
+                  <td colspan="4">Inbox &amp; Conversations</td>
+                </tr>
+                <tr>
+                  <td>Shared Inbox (email, chat, web form)</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Smart assignment &amp; SLA tracking</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Internal notes</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+                <!-- Automation -->
+                <tr class="cat-row">
+                  <td colspan="4">Automation</td>
+                </tr>
+                <tr>
+                  <td>Workflows (no-code automation)</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Routing, escalation &amp; follow-up rules</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+                <!-- Help Centre -->
+                <tr class="cat-row">
+                  <td colspan="4">Help Centre</td>
+                </tr>
+                <tr>
+                  <td>Public knowledge base</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Customer portal</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+                <!-- AI -->
+                <tr class="cat-row">
+                  <td colspan="4">Finway AI</td>
+                </tr>
+                <tr>
+                  <td>Conversation summaries</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Draft replies &amp; translation</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>AI resolution of routine requests</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>AI steps in Workflows</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+                <!-- Reporting -->
+                <tr class="cat-row">
+                  <td colspan="4">Reporting &amp; Insights</td>
+                </tr>
+                <tr>
+                  <td>Standard reports</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Insights dashboards &amp; scheduled reports</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Custom reporting</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+                <!-- Integrations -->
+                <tr class="cat-row">
+                  <td colspan="4">Integrations</td>
+                </tr>
+                <tr>
+                  <td>Built-in integrations (Slack, Salesforce, HubSpot, Jira)</td>
+                  <td>Up to 3</td>
+                  <td class="col-featured">Unlimited</td>
+                  <td>Unlimited</td>
+                </tr>
+                <tr>
+                  <td>Public API &amp; webhooks</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+                <!-- Security & Compliance -->
+                <tr class="cat-row">
+                  <td colspan="4">Security &amp; Compliance</td>
+                </tr>
+                <tr>
+                  <td>SSO &amp; SCIM provisioning</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Audit log</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Data residency</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+                <!-- Support -->
+                <tr class="cat-row">
+                  <td colspan="4">Support</td>
+                </tr>
+                <tr>
+                  <td>Community &amp; documentation</td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Priority support</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Dedicated success manager</td>
+                  <td><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td class="col-featured"><span class="dash-icon" aria-label="Not included"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+                  <td><span class="check-icon" aria-label="Included"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div><!-- /.comparison -->
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         FAQ
+         AI credits per plan appear ONLY here, in an accordion collapsed by
+         default. What uses credits and top-up pricing are NOT shown here
+         (they are in the Help Centre only). This matches the current
+         published state from the Product & Pricing Guide.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+
+        <div class="faq">
+          <h2 class="faq__title" id="faq-title">Frequently asked questions</h2>
+
+          <div class="faq__list" role="list">
+
+            <!-- Q1 -->
+            <div class="faq__item" role="listitem">
+              <button class="faq__question" aria-controls="faq-answer-1">
+                What counts as a seat?
+                <svg class="faq__icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="faq__answer" id="faq-answer-1" role="region" aria-label="What counts as a seat?">
+                <p>
+                  A seat is for anyone who replies to customers through Finway—a support agent or
+                  customer success manager, for example. People who only read conversations,
+                  run reports or manage settings are viewers and are free on every plan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="faq__item" role="listitem">
+              <button class="faq__question" aria-controls="faq-answer-2">
+                How does the free trial work?
+                <svg class="faq__icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="faq__answer" id="faq-answer-2" role="region" aria-label="How does the free trial work?">
+                <p>
+                  New customers can trial the Growth plan free for 14 days. No credit card is required.
+                  At the end of the trial you can choose any plan, or your workspace is paused until
+                  you pick one.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="faq__item" role="listitem">
+              <button class="faq__question" aria-controls="faq-answer-3">
+                Can I change plans later?
+                <svg class="faq__icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="faq__answer" id="faq-answer-3" role="region" aria-label="Can I change plans later?">
+                <p>
+                  Yes. Plan changes take effect immediately and are pro-rated, so you only pay for what
+                  you use. You can upgrade, downgrade or add seats at any time from Settings → Billing.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="faq__item" role="listitem">
+              <button class="faq__question" aria-controls="faq-answer-4">
+                What is the difference between annual and monthly billing?
+                <svg class="faq__icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="faq__answer" id="faq-answer-4" role="region" aria-label="What is the difference between annual and monthly billing?">
+                <p>
+                  Annual billing is paid upfront for a full year and costs less per seat.
+                  Starter is $24/seat/month on annual versus $29 on monthly.
+                  Growth is $59/seat/month on annual versus $69 on monthly.
+                  Enterprise is annual only and priced by Sales.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q5 — AI credits per plan. Collapsed by default. -->
+            <div class="faq__item" role="listitem">
+              <button class="faq__question" aria-controls="faq-answer-5">
+                How many AI credits does each plan include?
+                <svg class="faq__icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="faq__answer" id="faq-answer-5" role="region" aria-label="How many AI credits does each plan include?">
+                <p>
+                  Every plan includes a monthly pool of AI credits. The pool is shared across your
+                  whole workspace and resets on the first day of each month. Unused included credits
+                  do not roll over.
+                </p>
+                <table aria-label="AI credits included per plan">
+                  <thead>
+                    <tr>
+                      <th scope="col">Plan</th>
+                      <th scope="col">AI credits included</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Starter</td>
+                      <td>100 per seat, per month</td>
+                    </tr>
+                    <tr>
+                      <td>Growth</td>
+                      <td>500 per seat, per month</td>
+                    </tr>
+                    <tr>
+                      <td>Enterprise</td>
+                      <td>1,500 per seat, per month (larger pools negotiable)</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p style="margin-top:0.75rem">
+                  For details on what uses credits, see the
+                  <a href="#" style="color:var(--primary);text-decoration:underline">
+                    "How AI credits work" article in the Help Centre
+                  </a>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="faq__item" role="listitem">
+              <button class="faq__question" aria-controls="faq-answer-6">
+                What happens to AI features if I run out of credits?
+                <svg class="faq__icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="faq__answer" id="faq-answer-6" role="region" aria-label="What happens to AI features if I run out of credits?">
+                <p>
+                  You are never charged overage automatically. When the monthly pool is empty,
+                  AI features pause until the next reset. Workspace admins can turn on auto top-up
+                  in Settings → Billing → AI usage, and receive alerts at 75% and 90% of the pool.
+                </p>
+              </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="faq__item" role="listitem">
+              <button class="faq__question" aria-controls="faq-answer-7">
+                How does Enterprise pricing work?
+                <svg class="faq__icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <div class="faq__answer" id="faq-answer-7" role="region" aria-label="How does Enterprise pricing work?">
+                <p>
+                  Enterprise is for organisations with 50 or more seats. It is sold on an annual
+                  contract through our Sales team, who will tailor a package for your size and needs.
+                  Contact us at <a href="mailto:sales@finway.example" style="color:var(--primary)">sales@finway.example</a>
+                  and we'll be in touch within one business day.
+                </p>
+              </div>
+            </div>
+
+          </div><!-- /.faq__list -->
+        </div><!-- /.faq -->
+
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="contact-band" aria-labelledby="pricing-cta-title">
+      <div class="container">
+        <h2 class="contact-band__title" id="pricing-cta-title">Start your free trial today</h2>
+        <p class="contact-band__subtitle">
+          14 days on the Growth plan. No credit card. Cancel any time.
+        </p>
+        <div class="contact-band__actions">
+          <a href="index.html#contact" class="btn btn--white">Start free trial</a>
+          <a href="mailto:sales@finway.example" class="btn btn--outline"
+             style="border-color:rgba(255,255,255,0.5);color:#fff">Talk to Sales</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER (same as homepage)
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer__grid">
+
+        <div>
+          <a href="index.html" class="footer__logo">Fin<span>way</span></a>
+          <p class="footer__tagline">
+            Customer operations for B2B support and success teams.
+            Resolve more. Grow less.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Product</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="index.html#modules">Shared Inbox</a></li>
+            <li><a href="index.html#modules">Workflows</a></li>
+            <li><a href="index.html#modules">Help Centre</a></li>
+            <li><a href="index.html#modules">Finway AI</a></li>
+            <li><a href="index.html#modules">Insights</a></li>
+            <li><a href="index.html#modules">Integrations</a></li>
+            <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Company</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="index.html#quotes">Customers</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="mailto:sales@finway.example">Talk to Sales</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Legal</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>&copy; 2026 Finway. All rights reserved.</span>
+        <span>Built for teams that care about customers.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finway — Customer Operations for B2B Teams</title>
+  <meta name="description" content="Finway is a customer operations platform for B2B support and success teams. AI-powered resolution, shared inbox, workflows, and more in one workspace." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Skip to main content (keyboard / screen-reader accessibility) -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+       - No top-level "Pricing" item (matches current published state).
+       - Pricing is accessible via Product dropdown and footer only.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="container nav__inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav__logo" aria-label="Finway home">
+          Fin<span>way</span>
+        </a>
+
+        <!-- Desktop menu -->
+        <ul class="nav__menu" role="list">
+
+          <!-- Product dropdown -->
+          <li class="nav__item">
+            <a href="#modules" class="nav__link" aria-haspopup="true">
+              Product
+              <!-- Chevron down icon -->
+              <svg class="nav__chevron" aria-hidden="true" viewBox="0 0 16 16">
+                <polyline points="4 6 8 10 12 6"/>
+              </svg>
+            </a>
+            <ul class="nav__dropdown" role="list" aria-label="Product pages">
+              <li><a href="#modules">Platform overview</a></li>
+              <li><a href="#modules">Shared Inbox</a></li>
+              <li><a href="#modules">Workflows</a></li>
+              <li><a href="#modules">Help Centre</a></li>
+              <li><a href="#modules">Finway AI</a></li>
+              <li><a href="#modules">Insights</a></li>
+              <li><a href="#modules">Integrations</a></li>
+              <li class="nav__dropdown-divider" role="separator"></li>
+              <!-- Pricing is linked from the Product dropdown -->
+              <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+          </li>
+
+          <li class="nav__item">
+            <a href="#quotes" class="nav__link">Customers</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="#contact" class="nav__link">Contact</a>
+          </li>
+
+        </ul>
+
+        <!-- Desktop CTA -->
+        <div class="nav__cta">
+          <a href="#contact" class="btn btn--outline">Sign in</a>
+          <a href="#contact" class="btn btn--primary">Start free trial</a>
+        </div>
+
+        <!-- Mobile burger button -->
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="nav__burger-bar"></span>
+          <span class="nav__burger-bar"></span>
+          <span class="nav__burger-bar"></span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- Mobile menu (same items and order as desktop) -->
+    <nav id="mobile-menu" class="nav__mobile-menu" aria-label="Mobile navigation">
+      <a href="#modules">Product overview</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="#quotes">Customers</a>
+      <a href="#contact">Contact</a>
+      <div class="nav__mobile-cta">
+        <a href="#contact" class="btn btn--outline">Sign in</a>
+        <a href="#contact" class="btn btn--primary">Start free trial</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         HERO
+         Lead with Finway AI resolving routine customer requests.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+
+        <!-- Left: copy -->
+        <div class="hero__copy">
+          <div class="hero__badge">
+            <span class="hero__badge-dot" aria-hidden="true"></span>
+            Powered by Finway AI
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            Finway AI resolves routine requests.<br />
+            Your team handles <em>everything else</em>.
+          </h1>
+
+          <p class="hero__subtitle">
+            Finway is a customer operations platform for B2B support and success teams.
+            Conversations, workflows, self-service help and AI assistance—all in one workspace,
+            so you resolve requests faster without adding headcount.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary">Start free trial</a>
+            <a href="#modules" class="btn btn--outline">See all features</a>
+          </div>
+
+          <p class="hero__note">14-day free trial on the Growth plan · No credit card required</p>
+        </div>
+
+        <!-- Right: illustrative chat mockup showing AI resolution -->
+        <div class="hero__visual" role="img" aria-label="Finway AI resolving a customer request in the shared inbox">
+          <!-- Browser chrome -->
+          <div class="hero__visual-chrome" aria-hidden="true">
+            <span class="hero__visual-dot"></span>
+            <span class="hero__visual-dot"></span>
+            <span class="hero__visual-dot"></span>
+            <span class="hero__visual-bar"></span>
+          </div>
+
+          <!-- Chat conversation -->
+          <div class="hero__visual-body" aria-hidden="true">
+
+            <div class="hero__chat-row">
+              <div class="hero__chat-avatar hero__chat-avatar--customer" aria-hidden="true">MK</div>
+              <div>
+                <div class="hero__chat-label">Maya K · 2 min ago</div>
+                <div class="hero__chat-bubble hero__chat-bubble--customer">
+                  Hi, can you reset my account password? I'm locked out.
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__chat-row hero__chat-row--right">
+              <div class="hero__chat-avatar hero__chat-avatar--ai" aria-hidden="true">AI</div>
+              <div style="text-align:right">
+                <div class="hero__chat-label">Finway AI · just now</div>
+                <div class="hero__chat-bubble hero__chat-bubble--ai">
+                  I've sent a password-reset link to maya@example.com. It expires in 30 minutes. Let me know if you don't receive it!
+                  <div class="hero__ai-badge">✓ Resolved by AI</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__chat-row">
+              <div class="hero__chat-avatar hero__chat-avatar--customer" aria-hidden="true">JT</div>
+              <div>
+                <div class="hero__chat-label">James T · 5 min ago</div>
+                <div class="hero__chat-bubble hero__chat-bubble--customer">
+                  What's the difference between the Starter and Growth plans?
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__chat-row hero__chat-row--right">
+              <div class="hero__chat-avatar hero__chat-avatar--ai" aria-hidden="true">AI</div>
+              <div style="text-align:right">
+                <div class="hero__chat-label">Finway AI · just now</div>
+                <div class="hero__chat-bubble hero__chat-bubble--ai">
+                  Growth adds Workflows, full Insights dashboards, unlimited integrations and API access. Here's the full comparison: finway.example/pricing
+                  <div class="hero__ai-badge">✓ Resolved by AI</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         PRODUCT MODULES
+         The six modules from the Product & Pricing Guide.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="modules" class="section section--alt" aria-labelledby="modules-title">
+      <div class="container">
+
+        <div class="section__header">
+          <span class="section__label">Platform</span>
+          <h2 class="section__title" id="modules-title">Everything your team needs, in one workspace</h2>
+          <p class="section__subtitle">
+            Six tightly integrated modules replace the patchwork of tools your team juggles today.
+          </p>
+        </div>
+
+        <ul class="modules-grid" role="list">
+
+          <!-- 1. Finway AI — leading module -->
+          <li class="card">
+            <div class="card__icon" aria-hidden="true">
+              <!-- Sparkle / AI icon -->
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.2L12 16.4l-6.2 4.5 2.4-7.2L2 9.2h7.6L12 2z"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Finway AI</h3>
+            <p class="card__body">
+              Conversation summaries, draft replies, real-time translation and full AI resolution
+              of routine requests—so your team focuses on the conversations that need a human.
+            </p>
+          </li>
+
+          <!-- 2. Shared Inbox -->
+          <li class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Shared Inbox</h3>
+            <p class="card__body">
+              Email, live chat and web-form conversations in one queue with smart assignment,
+              SLA tracking and internal notes. No more forwarded email chains.
+            </p>
+          </li>
+
+          <!-- 3. Workflows -->
+          <li class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="6" height="6" rx="1"/>
+                <rect x="15" y="3" width="6" height="6" rx="1"/>
+                <rect x="9" y="15" width="6" height="6" rx="1"/>
+                <path d="M6 9v3a3 3 0 003 3h6a3 3 0 003-3V9"/>
+                <line x1="12" y1="9" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Workflows</h3>
+            <p class="card__body">
+              No-code automation for routing, escalation and follow-ups. Build once and let
+              Finway handle the repetitive parts of your process automatically.
+            </p>
+          </li>
+
+          <!-- 4. Help Centre -->
+          <li class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Help Centre</h3>
+            <p class="card__body">
+              A public knowledge base and customer portal that deflects common questions
+              before they become tickets—branded to your company in minutes.
+            </p>
+          </li>
+
+          <!-- 5. Insights -->
+          <li class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6"  y1="20" x2="6"  y2="14"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Insights</h3>
+            <p class="card__body">
+              Dashboards and scheduled reports on volume, response time, CSAT and resolution
+              rate. Spot trends early and share progress with stakeholders.
+            </p>
+          </li>
+
+          <!-- 6. Integrations -->
+          <li class="card">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <h3 class="card__title">Integrations</h3>
+            <p class="card__body">
+              Native connectors for Slack, Salesforce, HubSpot and Jira, plus a public API
+              and webhooks. Connect Finway to your existing stack in minutes.
+            </p>
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CUSTOMER QUOTES
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="quotes" class="section" aria-labelledby="quotes-title">
+      <div class="container">
+
+        <div class="section__header section__header--center">
+          <span class="section__label">Customers</span>
+          <h2 class="section__title" id="quotes-title">Trusted by B2B support and success teams</h2>
+          <p class="section__subtitle">
+            Hear from teams that resolved more without growing their headcount.
+          </p>
+        </div>
+
+        <ul class="quotes-grid" role="list">
+
+          <li class="quote-card">
+            <div class="quote-card__marks" aria-hidden="true">"</div>
+            <p class="quote-card__text">
+              Finway AI handles about 40% of our inbound requests end-to-end. Our team now
+              spends its time on the conversations that actually need them. Response times
+              dropped by half in the first month.
+            </p>
+            <div class="quote-card__author">
+              <div class="quote-card__avatar" style="background:#4F46E5" aria-hidden="true">SR</div>
+              <div>
+                <div class="quote-card__name">Sarah R.</div>
+                <div class="quote-card__role">Head of Customer Success, Luma Analytics</div>
+              </div>
+            </div>
+          </li>
+
+          <li class="quote-card">
+            <div class="quote-card__marks" aria-hidden="true">"</div>
+            <p class="quote-card__text">
+              We replaced three separate tools—help desk, knowledge base and reporting—with
+              Finway. The Workflows module alone saved us several hours of manual routing
+              every week.
+            </p>
+            <div class="quote-card__author">
+              <div class="quote-card__avatar" style="background:#059669" aria-hidden="true">MP</div>
+              <div>
+                <div class="quote-card__name">Marcus P.</div>
+                <div class="quote-card__role">VP Support, Vanta Commerce</div>
+              </div>
+            </div>
+          </li>
+
+          <li class="quote-card">
+            <div class="quote-card__marks" aria-hidden="true">"</div>
+            <p class="quote-card__text">
+              The Insights dashboards gave us visibility we never had before. We can finally
+              show leadership exactly what the support team is doing and why it matters for
+              retention.
+            </p>
+            <div class="quote-card__author">
+              <div class="quote-card__avatar" style="background:#DC2626" aria-hidden="true">AL</div>
+              <div>
+                <div class="quote-card__name">Aisha L.</div>
+                <div class="quote-card__role">Support Lead, Meridian Cloud</div>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         CONTACT / CTA BAND
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="contact" class="contact-band" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="contact-band__title" id="contact-title">
+          Ready to resolve more without growing your team?
+        </h2>
+        <p class="contact-band__subtitle">
+          Try Finway free for 14 days on the Growth plan. No credit card required.
+          Enterprise? Talk to us.
+        </p>
+        <div class="contact-band__actions">
+          <a href="#contact" class="btn btn--white">Start free trial</a>
+          <a href="mailto:sales@finway.example" class="btn btn--outline" style="border-color:rgba(255,255,255,0.5);color:#fff">
+            Talk to Sales
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER
+       Pricing is linked here as a secondary discovery path.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer__grid">
+
+        <!-- Brand -->
+        <div>
+          <a href="index.html" class="footer__logo">Fin<span>way</span></a>
+          <p class="footer__tagline">
+            Customer operations for B2B support and success teams.
+            Resolve more. Grow less.
+          </p>
+        </div>
+
+        <!-- Product column -->
+        <div>
+          <div class="footer__col-title">Product</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="#modules">Shared Inbox</a></li>
+            <li><a href="#modules">Workflows</a></li>
+            <li><a href="#modules">Help Centre</a></li>
+            <li><a href="#modules">Finway AI</a></li>
+            <li><a href="#modules">Insights</a></li>
+            <li><a href="#modules">Integrations</a></li>
+            <!-- Pricing linked from footer -->
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Company column -->
+        <div>
+          <div class="footer__col-title">Company</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="#quotes">Customers</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="mailto:sales@finway.example">Talk to Sales</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal column -->
+        <div>
+          <div class="footer__col-title">Legal</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <span>&copy; 2026 Finway. All rights reserved.</span>
+        <span>Built for teams that care about customers.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
