@@ -475,6 +475,21 @@ button {
   margin-top: 0.75rem;
 }
 
+.hero__pricing-note {
+  font-size: 0.875rem;
+  color: var(--text-muted);   /* #6B7280 — meets WCAG AA 4.5:1 on white */
+  margin-top: 0.5rem;
+}
+.hero__pricing-note a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.hero__pricing-note a:hover,
+.hero__pricing-note a:focus-visible {
+  color: var(--primary-dark);
+  outline: none;
+}
+
 /* Hero visual: simple browser-chrome mockup */
 .hero__visual {
   background: #fff;
