@@ -454,6 +454,13 @@ button {
   color: var(--primary);
 }
 
+.hero__audience {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+}
+
 .hero__subtitle {
   font-size: 1.125rem;
   color: var(--text-muted);
