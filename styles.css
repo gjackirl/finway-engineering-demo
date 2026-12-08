@@ -1452,3 +1452,153 @@ button {
   }
   html { scroll-behavior: auto; }
 }
+
+/* ─── 15. Dark theme ──────────────────────────────────────────────────────── */
+
+/* Theme-toggle button — desktop nav */
+.nav__theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  transition: background var(--ease), color var(--ease);
+  flex-shrink: 0;
+}
+.nav__theme-btn:hover, .nav__theme-btn:focus-visible {
+  background: var(--bg-alt);
+  color: var(--primary);
+  outline: none;
+}
+.nav__theme-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Theme icon visibility — light mode default: moon visible */
+.theme-icon--sun  { display: none; }
+.theme-icon--moon { display: block; }
+
+/* Mobile theme row */
+.nav__mobile-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.nav__mobile-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.9rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  min-height: 36px;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+.nav__mobile-theme-btn:hover {
+  background: var(--bg-alt);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.nav__mobile-theme-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* ── Dark theme token overrides ───────────────────────────────────────────── */
+
+[data-theme="dark"] {
+  --text:           #F3F4F6;   /* gray-100 */
+  --text-muted:     #D1D5DB;   /* gray-300 — 7.7:1 on bg */
+  --text-subtle:    #9CA3AF;   /* gray-400 — 6.9:1 on bg */
+  --bg:             #111827;   /* gray-900 */
+  --bg-alt:         #1F2937;   /* gray-800 */
+  --border:         #374151;   /* gray-700 */
+  --border-strong:  #4B5563;   /* gray-600 */
+  --primary-light:  rgba(79, 70, 229, 0.18);
+}
+
+/* Nav bar */
+[data-theme="dark"] .nav {
+  background: rgba(17, 24, 39, 0.95);
+}
+
+/* Product dropdown panel */
+[data-theme="dark"] .nav__dropdown {
+  background: #1F2937;
+}
+
+/* Mobile overlay menu */
+[data-theme="dark"] .nav__mobile-menu {
+  background: #111827;
+}
+
+/* Hero section */
+[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #1a1f35 0%, #0d1424 100%);
+}
+[data-theme="dark"] .hero__badge {
+  background: #1F2937;
+}
+[data-theme="dark"] .hero__visual {
+  background: #111827;
+  border-color: var(--border);
+}
+
+/* Module / feature cards */
+[data-theme="dark"] .card {
+  background: #1F2937;
+}
+
+/* Customer quote cards */
+[data-theme="dark"] .quote-card {
+  background: #1F2937;
+}
+
+/* Pricing cards */
+[data-theme="dark"] .pricing-card {
+  background: #1F2937;
+}
+
+/* FAQ */
+[data-theme="dark"] .faq__answer table th {
+  background: #1F2937;
+}
+
+/* Comparison table */
+[data-theme="dark"] .comparison-table th {
+  background: #1F2937;
+}
+[data-theme="dark"] .comparison-table .cat-row td {
+  background: rgba(79, 70, 229, 0.15);
+}
+[data-theme="dark"] .comparison-table .col-featured {
+  background: rgba(79, 70, 229, 0.12);
+}
+
+/* Theme icon switch — dark mode: sun visible, moon hidden */
+[data-theme="dark"] .theme-icon--sun  { display: block; }
+[data-theme="dark"] .theme-icon--moon { display: none; }

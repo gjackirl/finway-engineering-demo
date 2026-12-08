@@ -2,6 +2,7 @@
  * main.js — shared JS for Finway marketing site
  *
  * Features:
+ *  - Theme switch (dark / light) with localStorage persistence
  *  - Mobile nav toggle (hamburger menu)
  *  - FAQ accordion (expand/collapse)
  *  - Pricing toggle (annual ↔ monthly billing)
@@ -9,6 +10,59 @@
 
 (function () {
   "use strict";
+
+  /* ── Theme switch (dark / light) ─────────────────────────────────────────── */
+
+  var THEME_KEY = "finway-theme";
+  var html      = document.documentElement;
+
+  function getPreferredTheme() {
+    var saved = localStorage.getItem(THEME_KEY);
+    if (saved) return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      html.setAttribute("data-theme", "dark");
+    } else {
+      html.removeAttribute("data-theme");
+    }
+    // Update aria-label and title on every toggle button
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    });
+    // Update the visible label inside the mobile toggle button
+    var mobileLabel = document.querySelector(".nav__mobile-theme-label");
+    if (mobileLabel) {
+      mobileLabel.textContent = theme === "dark" ? "Dark" : "Light";
+    }
+  }
+
+  function toggleTheme() {
+    var current = html.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    var next = current === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
+
+  // Apply theme on load (the inline <head> script already set the attribute to
+  // avoid a flash; this call keeps aria-labels and labels in sync).
+  applyTheme(getPreferredTheme());
+
+  // Wire every toggle button on the page
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", toggleTheme);
+  });
+
+  // Respond to OS-level theme change when the visitor has not stored a preference
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    if (!localStorage.getItem(THEME_KEY)) {
+      applyTheme(e.matches ? "dark" : "light");
+    }
+  });
 
   /* ── Mobile navigation ──────────────────────────────────────────────────── */
 
