@@ -95,4 +95,108 @@
     updatePricing(); // initialise on page load
   }
 
+  /* ── Plan finder ────────────────────────────────────────────────────────── */
+
+  /*
+   * Plan rules (from Product & Pricing Guide, never edited here):
+   *
+   *  Enterprise : seats >= 50
+   *  Growth     : needs Workflows OR integrations > 3
+   *  Starter    : everything else
+   *
+   * Prices:
+   *  Starter    $24 / seat / month (annual)  |  $29 / seat / month (monthly)
+   *  Growth     $59 / seat / month (annual)  |  $69 / seat / month (monthly)
+   *  Enterprise Custom — contact Sales
+   */
+
+  var planFinderForm   = document.getElementById("plan-finder-form");
+  var planFinderResult = document.getElementById("plan-finder-result");
+
+  if (planFinderForm && planFinderResult) {
+
+    var seatsInput        = document.getElementById("pf-seats");
+    var seatsErr          = document.getElementById("pf-seats-err");
+    var resultName        = document.getElementById("pf-result-name");
+    var resultPrice       = document.getElementById("pf-result-price");
+    var resultReason      = document.getElementById("pf-result-reason");
+    var resultCta         = document.getElementById("pf-result-cta");
+    var integrationsSelect = planFinderForm.querySelector("#pf-integrations");
+
+    planFinderForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      /* ── Validate seat count ── */
+      var seatsRaw = seatsInput.value.trim();
+      var seats    = parseInt(seatsRaw, 10);
+
+      seatsErr.textContent = "";
+      seatsInput.removeAttribute("aria-invalid");
+
+      if (!seatsRaw || isNaN(seats) || seats < 1 || seatsRaw !== String(seats)) {
+        seatsErr.textContent = "Please enter a whole number of 1 or more.";
+        seatsInput.setAttribute("aria-invalid", "true");
+        seatsInput.focus();
+        return;
+      }
+
+      /* ── Validate Workflows radio ── */
+      var workflowsChecked = planFinderForm.querySelector('input[name="workflows"]:checked');
+      if (!workflowsChecked) {
+        // Focus the first radio so the user knows where to look
+        var firstRadio = planFinderForm.querySelector('input[name="workflows"]');
+        if (firstRadio) { firstRadio.focus(); }
+        return;
+      }
+      var needsWorkflows = workflowsChecked.value === "yes";
+
+      /* ── Validate integration count ── */
+      var integrationsValue = integrationsSelect.value;
+      if (!integrationsValue) {
+        integrationsSelect.focus();
+        return;
+      }
+      var needsMoreThan3 = integrationsValue === "4+";
+
+      /* ── Apply plan rules ── */
+      var plan, price, reason, ctaText, ctaHref;
+
+      if (seats >= 50) {
+        plan     = "Enterprise";
+        price    = "Custom pricing — contact Sales";
+        reason   = "Enterprise is designed for organisations with 50 or more seats. It includes everything in Growth plus SSO and SCIM provisioning, an audit log, data residency, custom reporting and a dedicated success manager. Pricing is agreed annually through Sales.";
+        ctaText  = "Talk to Sales";
+        ctaHref  = "mailto:sales@finway.example";
+      } else if (needsWorkflows || needsMoreThan3) {
+        plan     = "Growth";
+        price    = "$59 per seat / month (billed annually) · $69 billed monthly";
+        var reasons = [];
+        if (needsWorkflows) { reasons.push("Workflows (no-code automation for routing, escalation and follow-ups) is included from Growth onwards"); }
+        if (needsMoreThan3) { reasons.push("Growth includes unlimited integrations and API access — Starter is capped at 3"); }
+        reason   = reasons.join(". ") + ". Growth also adds full Insights dashboards and a 14-day free trial is available.";
+        ctaText  = "Start free trial";
+        ctaHref  = "#contact";
+      } else {
+        plan     = "Starter";
+        price    = "$24 per seat / month (billed annually) · $29 billed monthly";
+        reason   = "Starter includes Shared Inbox, Help Centre, standard reports and up to 3 integrations — everything you need to get started. You can upgrade to Growth at any time and changes take effect immediately with pro-rating.";
+        ctaText  = "Start free trial";
+        ctaHref  = "#contact";
+      }
+
+      /* ── Render result ── */
+      resultName.textContent   = plan;
+      resultPrice.textContent  = price;
+      resultReason.textContent = reason;
+      resultCta.textContent    = ctaText;
+      resultCta.href           = ctaHref;
+
+      planFinderResult.hidden = false;
+
+      // Move focus to result panel so screen-reader users hear the outcome
+      planFinderResult.setAttribute("tabindex", "-1");
+      planFinderResult.focus();
+    });
+  }
+
 })();

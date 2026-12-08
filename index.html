@@ -380,6 +380,106 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════════
+         PLAN FINDER
+         Helps visitors identify which plan fits based on seat count,
+         Workflows need, and number of integrations. All plan names, prices
+         and AI-credit figures match the Product & Pricing Guide exactly.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="plan-finder" class="section section--alt" aria-labelledby="plan-finder-title">
+      <div class="container">
+
+        <div class="section__header section__header--center">
+          <span class="section__label">Plan finder</span>
+          <h2 class="section__title" id="plan-finder-title">Not sure which plan is right for you?</h2>
+          <p class="section__subtitle">
+            Answer three quick questions and we'll point you to the plan that fits.
+          </p>
+        </div>
+
+        <div class="plan-finder">
+
+          <!-- Form -->
+          <form class="plan-finder__form" id="plan-finder-form" novalidate>
+
+            <!-- Q1: Seat count -->
+            <div class="plan-finder__field">
+              <label class="plan-finder__label" for="pf-seats">
+                How many agent seats do you need?
+                <span class="plan-finder__hint">Only people who reply to customers need a paid seat — viewers are free.</span>
+              </label>
+              <input
+                class="plan-finder__input"
+                type="number"
+                id="pf-seats"
+                name="seats"
+                min="1"
+                step="1"
+                placeholder="e.g. 10"
+                aria-describedby="pf-seats-err"
+              />
+              <span class="plan-finder__error" id="pf-seats-err" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Q2: Workflows -->
+            <fieldset class="plan-finder__field plan-finder__fieldset">
+              <legend class="plan-finder__label">
+                Do you need Workflows (no-code automation for routing, escalation and follow-ups)?
+              </legend>
+              <div class="plan-finder__radios">
+                <label class="plan-finder__radio-label">
+                  <input class="plan-finder__radio" type="radio" name="workflows" value="yes" />
+                  Yes, we need automation
+                </label>
+                <label class="plan-finder__radio-label">
+                  <input class="plan-finder__radio" type="radio" name="workflows" value="no" />
+                  No, not right now
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Q3: Integrations -->
+            <div class="plan-finder__field">
+              <label class="plan-finder__label" for="pf-integrations">
+                How many integrations do you need?
+                <span class="plan-finder__hint">Starter includes up to 3 integrations. Growth includes unlimited integrations and API access.</span>
+              </label>
+              <select class="plan-finder__select" id="pf-integrations" name="integrations">
+                <option value="" disabled selected>Select a range</option>
+                <option value="0-3">1 – 3 integrations</option>
+                <option value="4+">4 or more integrations</option>
+              </select>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn--primary plan-finder__submit">
+              Find my plan
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
+              </svg>
+            </button>
+
+          </form>
+
+          <!-- Result (hidden until the form is submitted) -->
+          <div class="plan-finder__result" id="plan-finder-result" aria-live="polite" hidden>
+            <div class="plan-finder__result-inner">
+              <p class="plan-finder__result-label">Recommended plan</p>
+              <p class="plan-finder__result-name" id="pf-result-name"></p>
+              <p class="plan-finder__result-price" id="pf-result-price"></p>
+              <p class="plan-finder__result-reason" id="pf-result-reason"></p>
+              <div class="plan-finder__result-actions">
+                <a href="pricing.html" class="btn btn--primary">See full pricing</a>
+                <a href="#contact"     class="btn btn--outline" id="pf-result-cta"></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
          CONTACT / CTA BAND
          ═══════════════════════════════════════════════════════════════════════ -->
     <section id="contact" class="contact-band" aria-labelledby="contact-title">

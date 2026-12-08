@@ -1149,7 +1149,197 @@ button {
   color: var(--text);
 }
 
-/* ─── 13. Footer ──────────────────────────────────────────────────────────── */
+/* ─── 13. Plan finder (homepage) ─────────────────────────────────────────── */
+
+.plan-finder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.plan-finder__form {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.plan-finder__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.plan-finder__fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plan-finder__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.plan-finder__hint {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Number input and select share the same look */
+.plan-finder__input,
+.plan-finder__select {
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--ease), box-shadow var(--ease);
+  min-height: 44px;        /* accessibility: 44 × 44 touch target */
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Custom caret for the select */
+.plan-finder__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+}
+
+.plan-finder__input:focus,
+.plan-finder__select:focus {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+/* Radio group */
+.plan-finder__radios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.plan-finder__radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 44px;        /* accessibility: 44 × 44 touch target */
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #fff;
+  transition: border-color var(--ease), background var(--ease);
+}
+
+.plan-finder__radio-label:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.plan-finder__radio {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.plan-finder__radio:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Validation error message */
+.plan-finder__error {
+  font-size: 0.8125rem;
+  color: #DC2626;  /* red-600 — meets 4.5:1 on white */
+  min-height: 1.25em;
+}
+
+/* Submit button — full-width within the form */
+.plan-finder__submit {
+  width: 100%;
+}
+
+/* ── Result panel ─────────────────────────────────────────────────────────── */
+
+.plan-finder__result {
+  background: #fff;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 4px var(--primary-light);
+  overflow: hidden;
+}
+
+.plan-finder__result-inner {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.plan-finder__result-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.plan-finder__result-name {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.plan-finder__result-price {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.plan-finder__result-reason {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.plan-finder__result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* ─── 14. Footer ──────────────────────────────────────────────────────────── */
 
 .footer {
   background: #0F172A;  /* slate-900 */
@@ -1229,6 +1419,7 @@ button {
   .quotes-grid       { grid-template-columns: repeat(2, 1fr); }
   .pricing-grid      { grid-template-columns: 1fr; gap: 1.25rem; }
   .footer__grid      { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .plan-finder       { grid-template-columns: 1fr; }
 }
 
 /* Mobile */
